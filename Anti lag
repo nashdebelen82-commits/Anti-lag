@@ -1,0 +1,54 @@
+local Lighting=game:GetService("Lighting")
+local UserSettings=UserSettings()
+local terrain=workspace.Terrain
+
+UserSettings.GameSettings.GraphicsQualityLevel=1
+UserSettings.GameSettings.SavedQualityLevel=1
+settings().Rendering.QualityLevel=1
+
+Lighting.GlobalShadows=false
+Lighting.FogEnd=9e9
+Lighting.Brightness=2
+
+terrain.WaterWaveSize=0
+terrain.WaterWaveSpeed=0
+terrain.WaterReflectance=0
+terrain.WaterTransparency=1
+
+for _,effect in pairs(Lighting:GetChildren())do
+ if effect:IsA("PostEffect")then effect.Enabled=false end
+end
+
+for _,obj in pairs(workspace:GetDescendants())do
+ if obj:IsA("BasePart")and not obj:IsA("MeshPart")then
+  obj.Material=Enum.Material.Plastic
+  obj.Reflectance=0
+  obj.CastShadow=false
+ elseif obj:IsA("ParticleEmitter")or obj:IsA("Trail")or obj:IsA("Beam")or obj:IsA("Fire")or obj:IsA("Smoke")or obj:IsA("Sparkles")then
+  obj.Enabled=false
+ elseif obj:IsA("Decal")or obj:IsA("Texture")then
+  obj.Transparency=1
+ elseif obj:IsA("Explosion")then
+  obj.BlastRadius=0
+  obj.BlastPressure=0
+ end
+end
+
+workspace.DescendantAdded:Connect(function(obj)
+ task.wait()
+ if obj:IsA("BasePart")and not obj:IsA("MeshPart")then
+  obj.Material=Enum.Material.Plastic
+  obj.Reflectance=0
+  obj.CastShadow=false
+ elseif obj:IsA("ParticleEmitter")or obj:IsA("Trail")or obj:IsA("Beam")or obj:IsA("Fire")or obj:IsA("Smoke")or obj:IsA("Sparkles")then
+  obj.Enabled=false
+ elseif obj:IsA("Decal")or obj:IsA("Texture")then
+  obj.Transparency=1
+ elseif obj:IsA("Explosion")then
+  obj.BlastRadius=0
+  obj.BlastPressure=0
+ elseif obj:IsA("MeshPart")then
+  obj.Material=Enum.Material.Plastic
+  obj.CastShadow=false
+ end
+end)
